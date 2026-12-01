@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pick · sistema para supermercado y fiambrería</title>
+  <meta name="description" content="Pick: venta en caja, caja con arqueo ciego, inventario, promos, finanzas y resumen para un supermercado/fiambrería. Página de muestra con datos inventados.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <style>
+    @font-face { font-family: "Inter"; src: url("img/inter-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+    :root { --bordo: #A33F4F; --oscuro: #33292C; --crema: #FAF7F0; --borde: #E8E0D0; --tinta: #1B2420; --apagado: #5B6760; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--crema); color: var(--tinta); font-family: Inter, system-ui, sans-serif; line-height: 1.55; }
+    a { color: var(--bordo); }
+    .ancho { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    header.tapa { background: var(--oscuro); color: #fff; padding: 56px 0 64px; }
+    .marca { display: flex; align-items: center; gap: 14px; }
+    .marca img { width: 56px; height: 56px; }
+    .marca span { font-size: 28px; font-weight: 800; letter-spacing: -.02em; }
+    .tapa h1 { font-size: clamp(30px, 4.6vw, 50px); line-height: 1.12; letter-spacing: -.03em; margin: 28px 0 14px; max-width: 18ch; }
+    .tapa p { color: #D9CFCB; font-size: 18px; max-width: 60ch; margin: 0; }
+    .aviso { display: inline-block; margin-top: 26px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
+             border-radius: 999px; padding: 8px 16px; font-size: 14px; color: #F3ECE9; }
+    nav.indice { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+    nav.indice a { color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px;
+                   border: 1px solid rgba(255,255,255,.25); }
+    nav.indice a:hover { background: var(--bordo); border-color: var(--bordo); }
+
+    section.pantalla { padding: 64px 0 8px; }
+    .etiqueta { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--bordo); }
+    section h2 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -.02em; line-height: 1.2; margin: 6px 0 10px; }
+    .texto { display: grid; grid-template-columns: 1fr; gap: 6px 40px; max-width: 980px; }
+    .texto p { margin: 0 0 6px; color: #2E3A35; font-size: 17px; }
+    ul.puntos { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    ul.puntos li { padding-left: 26px; position: relative; color: #2E3A35; }
+    ul.puntos li::before { content: "✓"; position: absolute; left: 0; color: var(--bordo); font-weight: 800; }
+    @media (min-width: 900px) { .texto { grid-template-columns: 1.1fr 1fr; } }
+
+    figure { margin: 26px 0 0; }
+    figure img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--borde);
+                 box-shadow: 0 18px 40px -18px rgba(51,41,44,.35); background: #fff; }
+    figcaption { font-size: 14px; color: var(--apagado); margin-top: 10px; }
+    .dos { display: grid; gap: 22px; grid-template-columns: 1fr; }
+    @media (min-width: 900px) { .dos { grid-template-columns: 1fr 1fr; } }
+    .mail { display: grid; gap: 32px; align-items: start; grid-template-columns: 1fr; }
+    @media (min-width: 900px) { .mail { grid-template-columns: 1fr 1fr; } }
+    .mail figure img { max-height: 1100px; object-fit: cover; object-position: top; }
+
+    footer { margin-top: 80px; padding: 36px 0 48px; border-top: 1px solid var(--borde); color: var(--apagado); font-size: 15px; }
+  </style>
+</head>
+<body>
+
+<header class="tapa">
+  <div class="ancho">
+    <div class="marca"><img src="img/logo.svg" alt=""><span>Pick</span></div>
+    <h1>El sistema de un súper y fiambrería, hecho a medida.</h1>
+    <p>Venta en caja rápida (también sin internet), caja con arqueo ciego, inventario con balanza, promos, pagos y un resumen que dice qué se vende y cuánto se gana. Para varias sucursales, con permisos por persona.</p>
+    <span class="aviso">🧪 Página de muestra · todos los nombres, productos y números son inventados</span>
+    <nav class="indice" aria-label="Pantallas">
+      <a href="#venta">Venta</a><a href="#caja">Caja</a><a href="#resumen">Resumen</a><a href="#inventario">Inventario</a>
+      <a href="#finanzas">Finanzas</a><a href="#mail">Mail de cierre</a><a href="#personas">Personas y sucursales</a>
+    </nav>
+  </div>
+</header>
+
+<main class="ancho">
+
+  <section class="pantalla" id="inicio">
+    <div class="etiqueta">Inicio</div>
+    <h2>Lo que hay que atender hoy, de un vistazo</h2>
+    <div class="texto">
+      <p>Cada persona entra con su usuario y elige en qué sucursal trabaja ese día. Dueños y encargados ven arriba lo urgente: pagos atrasados, faltantes, productos por vencer y qué conviene pedir.</p>
+      <ul class="puntos">
+        <li>Cada uno ve solo las secciones que tiene permitidas.</li>
+        <li>Estado de cada caja (abierta o cerrada) en chiquito, para dueños.</li>
+      </ul>
+    </div>
+    <figure><img src="img/02-inicio.jpg" alt="Pantalla de inicio de Pick con avisos y la tarjeta de Venta" loading="lazy" width="1440" height="900"></figure>
+  </section>
+
+  <section class="pantalla" id="venta">
+    <div class="etiqueta">Venta en caja</div>
+    <h2>Rápida para la cajera: escribir es buscar</h2>
+    <div class="texto">
+      <p>Se escribe o se escanea y Enter agrega el producto. Los de balanza se cobran escribiendo el importe que marca la balanza; Pick calcula los kilos para el stock. Combos y descuentos se aplican solos.</p>
+      <ul class="puntos">
+        <li>Efectivo, débito, crédito y transferencia (Mercado Pago, Cuenta DNI), también dividido.</li>
+        <li>Vuelto en vivo, y no cobra si en la caja no hay cambio.</li>
+        <li><b>Funciona sin internet</b>: guarda las ventas y las manda solas al volver la conexión.</li>
+      </ul>
+    </div>
+    <figure><img src="img/03-venta.jpg" alt="Pantalla de venta con un ticket armado y el vuelto calculado" loading="lazy" width="1440" height="900"></figure>
+    <div class="dos">
+      <figure><img src="img/04-venta-cobrar.jpg" alt="Ventanita de cobro con F1" loading="lazy" width="1440" height="900"><figcaption>F1 abre la ventanita de cobro: total grande, medio de pago y vuelto.</figcaption></figure>
+      <figure><img src="img/05-corregir.jpg" alt="Lista de ventas del turno para corregir" loading="lazy" width="1440" height="900"><figcaption>¿Se cobró mal? Se corrige con motivo: la venta original queda anulada y unida a la nueva.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="pantalla" id="caja">
+    <div class="etiqueta">Caja</div>
+    <h2>Turnos, retiros y gastos, con arqueo ciego</h2>
+    <div class="texto">
+      <p>Cada cajera abre su turno con el fondo de cambio. Las ventas en efectivo y los vueltos se anotan solos; retiros, gastos e ingresos de cambio se cargan con un toque.</p>
+      <ul class="puntos">
+        <li>Al cerrar, la cajera cuenta sin ver lo esperado; el sistema calcula si falta o sobra.</li>
+        <li>Historial de cierres con filtro "solo con diferencia".</li>
+      </ul>
+    </div>
+    <div class="dos">
+      <figure><img src="img/12-caja.jpg" alt="Pantalla de caja abierta con efectivo, ventas y retiros" loading="lazy" width="1440" height="900"><figcaption>Lo que ve la dueña: efectivo en caja, vendido y cada movimiento.</figcaption></figure>
+      <figure><img src="img/13-cierres.jpg" alt="Historial de cierres de caja" loading="lazy" width="1440" height="900"><figcaption>Historial de cierres con faltantes y sobrantes.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="pantalla" id="resumen">
+    <div class="etiqueta">Resumen</div>
+    <h2>Cuánto entra, cuánto sale y qué se vende</h2>
+    <div class="texto">
+      <p>Por día, semana, mes, trimestre o año, para todas las sucursales o una, comparado con el período anterior.</p>
+      <ul class="puntos">
+        <li>Ventas por día y por hora: cuándo poner más gente en la caja.</li>
+        <li>Podio de los más vendidos, los menos vendidos y lo que no se mueve hace 30 días.</li>
+        <li>Ganancia por tipo de producto y sugerencias de promos con un botón para crearlas.</li>
+      </ul>
+    </div>
+    <figure><img src="img/06-resumen.jpg" alt="Resumen con ingresos, gastos, gráfico de 7 días y alertas" loading="lazy" width="1440" height="900"></figure>
+    <figure><img src="img/07-resumen-podio.jpg" alt="Ventas por hora y podio de los más vendidos" loading="lazy" width="1440" height="900"><figcaption>Ventas por hora, el podio 🥇🥈🥉 y la cajera del mes (solo la ven los dueños).</figcaption></figure>
+  </section>
+
+  <section class="pantalla" id="inventario">
+    <div class="etiqueta">Inventario</div>
+    <h2>Stock por sucursal, vencimientos y promos</h2>
+    <div class="texto">
+      <p>Productos por unidad, por peso o por importe de balanza, cada tipo con su ícono. El stock solo cambia con movimientos que quedan registrados: ingresos, ajustes y ventas.</p>
+      <ul class="puntos">
+        <li>Faltantes, por vencer y sugerencia de pedido a cada proveedor.</li>
+        <li>Combos (2×1, picadas) y descuentos por tipo de producto.</li>
+        <li>Aumento de precios en bloque con vista previa (ideal para la inflación).</li>
+      </ul>
+    </div>
+    <figure><img src="img/08-inventario.jpg" alt="Lista de inventario con stock por sucursal" loading="lazy" width="1440" height="900"></figure>
+    <div class="dos">
+      <figure><img src="img/09-promos.jpg" alt="Pantalla de promos" loading="lazy" width="1440" height="900"><figcaption>Promos: combos y porcentajes, con vigencia y sucursales.</figcaption></figure>
+      <figure><img src="img/10-aumento.jpg" alt="Vista previa del aumento de precios en bloque" loading="lazy" width="1440" height="900"><figcaption>Aumento en bloque: avisa los de balanza y los que quedarían bajo el costo.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="pantalla" id="finanzas">
+    <div class="etiqueta">Finanzas</div>
+    <h2>Pagos a hacer, sin que se pase ningún vencimiento</h2>
+    <div class="texto">
+      <p>Luz, alquiler, sueldos y proveedores, por sucursal o compartidos. Cada pago queda registrado; al pagar a un proveedor se puede cargar la mercadería que llegó.</p>
+      <ul class="puntos">
+        <li>Al día, vence pronto o atrasado, con colores.</li>
+        <li>Los pagos no se borran: si uno está mal, se anula con motivo.</li>
+      </ul>
+    </div>
+    <figure><img src="img/11-finanzas.jpg" alt="Pantalla de finanzas con pagos a hacer" loading="lazy" width="1440" height="900"></figure>
+  </section>
+
+  <section class="pantalla" id="mail">
+    <div class="mail">
+      <div>
+        <div class="etiqueta">Mail de cierre</div>
+        <h2>Cada cierre de caja llega por mail</h2>
+        <div class="texto" style="grid-template-columns:1fr">
+          <p>Apenas la cajera cierra, a la dueña le llega el resumen del turno.</p>
+          <ul class="puntos">
+            <li>Si faltó o sobró plata, en grande.</li>
+            <li>Ventas por medio de pago, comparadas con la semana pasada.</li>
+            <li>"Para mirar": anuladas, corregidas, ventas sin internet y faltantes.</li>
+            <li>Qué se vendió por tipo, la hora más fuerte y la lista de tickets.</li>
+          </ul>
+        </div>
+      </div>
+      <figure><img src="img/16-mail.jpg" alt="Mail de cierre de caja de ejemplo" loading="lazy" width="700"></figure>
+    </div>
+  </section>
+
+  <section class="pantalla" id="personas">
+    <div class="etiqueta">Personas y sucursales</div>
+    <h2>Permisos por persona y quién está trabajando ahora</h2>
+    <div class="texto">
+      <p>Dueños, encargados y cajeros, con tres niveles por sección: ver, usar y administrar. Lo que alguien no tiene permitido, directamente no le aparece.</p>
+      <ul class="puntos">
+        <li>Las sucursales se crean desde el sistema, cada una con su color.</li>
+        <li>Se ve quién está trabajando en cada sucursal en este momento.</li>
+      </ul>
+    </div>
+    <div class="dos">
+      <figure><img src="img/15-usuarios.jpg" alt="Pantalla de usuarios y permisos" loading="lazy" width="1440" height="900"><figcaption>Usuarios y permisos.</figcaption></figure>
+      <figure><img src="img/14-sucursales.jpg" alt="Pantalla de sucursales con presencia" loading="lazy" width="1440" height="900"><figcaption>Sucursales y quién está trabajando.</figcaption></figure>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>Pick</b> · hecho con Python y Django. Esta página muestra capturas con datos inventados; el sistema de verdad es de uso interno.</p>
+  </footer>
+</main>
+</body>
+</html>

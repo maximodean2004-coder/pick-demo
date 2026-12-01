@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Logo del negocio: un local con toldo y una púa de guitarra con un rayo">
+  <rect width="48" height="48" rx="11" fill="#A33F4F"/>
+  <path d="M10 8H38L42 16A6 6 0 0 1 30 16A6 6 0 0 1 18 16A6 6 0 0 1 6 16Z" fill="#FFFFFF"/>
+  <rect x="9" y="25" width="30" height="17" rx="2" fill="#FFFFFF"/>
+  <path d="M24 40.5C19 37 17 32.5 17.4 30.4C17.7 28.8 19.8 28.3 24 28.3C28.2 28.3 30.3 28.8 30.6 30.4C31 32.5 29 37 24 40.5Z" fill="#33292C"/>
+  <path d="M25.3 30L21.9 34.4H24L22.9 38.2L26.3 33.6H24.2Z" fill="#FFFFFF"/>
+</svg>
