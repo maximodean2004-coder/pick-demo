@@ -3,51 +3,86 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pick · sistema para supermercado y fiambrería</title>
-  <meta name="description" content="Pick: venta en caja, caja con arqueo ciego, inventario, promos, finanzas y resumen para un supermercado/fiambrería. Página de muestra con datos inventados.">
+  <title>Pick · un día en el sistema del súper</title>
+  <meta name="description" content="Recorrido guiado por Pick: venta en caja, Varios con F7, gastos, correcciones, modo sin internet, cierre ciego, mail de cierre, resumen e inventario. Datos inventados.">
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <style>
     @font-face { font-family: "Inter"; src: url("img/inter-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-    :root { --bordo: #A33F4F; --oscuro: #33292C; --crema: #FAF7F0; --borde: #E8E0D0; --tinta: #1B2420; --apagado: #5B6760; }
+    :root { --bordo: #A33F4F; --bordo-o: #8A3343; --oscuro: #33292C; --crema: #FAF7F0; --borde: #E8E0D0; --tinta: #1B2420; --apagado: #5B6760; }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body { margin: 0; background: var(--crema); color: var(--tinta); font-family: Inter, system-ui, sans-serif; line-height: 1.55; }
     a { color: var(--bordo); }
-    .ancho { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .ancho { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 
-    header.tapa { background: var(--oscuro); color: #fff; padding: 56px 0 64px; }
+    /* ---------- Tapa ---------- */
+    .tapa { position: relative; overflow: hidden; background: var(--oscuro); color: #fff; padding: 64px 0 72px; }
+    .tapa::after { content: ""; position: absolute; inset: auto -10% -60% auto; width: 620px; height: 620px; border-radius: 50%;
+                   background: radial-gradient(circle, rgba(163,63,79,.45), transparent 65%); pointer-events: none; }
     .marca { display: flex; align-items: center; gap: 14px; }
-    .marca img { width: 56px; height: 56px; }
+    .marca img { width: 58px; height: 58px; animation: saluda 1.6s ease-in-out .4s both; transform-origin: 50% 90%; }
     .marca span { font-size: 28px; font-weight: 800; letter-spacing: -.02em; }
-    .tapa h1 { font-size: clamp(30px, 4.6vw, 50px); line-height: 1.12; letter-spacing: -.03em; margin: 28px 0 14px; max-width: 18ch; }
-    .tapa p { color: #D9CFCB; font-size: 18px; max-width: 60ch; margin: 0; }
-    .aviso { display: inline-block; margin-top: 26px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
-             border-radius: 999px; padding: 8px 16px; font-size: 14px; color: #F3ECE9; }
-    nav.indice { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
-    nav.indice a { color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px;
-                   border: 1px solid rgba(255,255,255,.25); }
-    nav.indice a:hover { background: var(--bordo); border-color: var(--bordo); }
+    @keyframes saluda { 0%,60%,100% { transform: rotate(0) } 10%,30% { transform: rotate(-14deg) } 20%,40% { transform: rotate(12deg) } 50% { transform: rotate(-6deg) } }
+    .tapa h1 { font-size: clamp(32px, 5vw, 56px); line-height: 1.08; letter-spacing: -.035em; margin: 28px 0 16px; max-width: 16ch; }
+    .tapa h1 em { font-style: normal; color: #F2B8C1; }
+    .tapa p.bajada { color: #D9CFCB; font-size: 19px; max-width: 58ch; margin: 0; }
+    .aviso { display: inline-block; margin-top: 22px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
+             border-radius: 999px; padding: 7px 15px; font-size: 14px; color: #F3ECE9; }
+    .boton { display: inline-flex; align-items: center; gap: 8px; margin-top: 30px; padding: 14px 24px; border-radius: 12px;
+             background: var(--bordo); color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 10px 30px -10px rgba(163,63,79,.9); }
+    .boton:hover { background: var(--bordo-o); }
+    .numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-top: 46px; position: relative; z-index: 1; }
+    .numero { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 16px 18px; }
+    .numero b { display: block; font-size: 32px; letter-spacing: -.02em; }
+    .numero span { color: #D9CFCB; font-size: 14px; }
 
-    section.pantalla { padding: 64px 0 8px; }
-    .etiqueta { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--bordo); }
-    section h2 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -.02em; line-height: 1.2; margin: 6px 0 10px; }
-    .texto { display: grid; grid-template-columns: 1fr; gap: 6px 40px; max-width: 980px; }
-    .texto p { margin: 0 0 6px; color: #2E3A35; font-size: 17px; }
-    ul.puntos { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-    ul.puntos li { padding-left: 26px; position: relative; color: #2E3A35; }
-    ul.puntos li::before { content: "✓"; position: absolute; left: 0; color: var(--bordo); font-weight: 800; }
-    @media (min-width: 900px) { .texto { grid-template-columns: 1.1fr 1fr; } }
+    /* ---------- Recorrido ---------- */
+    .titulo-seccion { margin: 80px 0 8px; font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -.025em; line-height: 1.15; }
+    .sub { color: var(--apagado); font-size: 18px; max-width: 62ch; margin: 0; }
+    .recorrido { position: relative; margin-top: 40px; }
+    .recorrido::before { content: ""; position: absolute; left: 21px; top: 10px; bottom: 10px; width: 3px; background: var(--borde); border-radius: 3px; }
+    .recorrido .avance { position: absolute; left: 21px; top: 10px; width: 3px; height: 0; background: var(--bordo); border-radius: 3px; transition: height .2s linear; }
+    .paso { position: relative; display: grid; gap: 28px; padding: 0 0 72px 64px; align-items: center; }
+    @media (min-width: 980px) { .paso { grid-template-columns: 0.9fr 1.3fr; } }
+    .paso .bolita { position: absolute; left: 6px; top: 2px; width: 33px; height: 33px; border-radius: 50%; background: #fff; border: 3px solid var(--borde);
+                    display: grid; place-items: center; font-size: 15px; transition: border-color .4s, background .4s, transform .4s; }
+    .paso.visto .bolita { border-color: var(--bordo); background: #FBE9EC; transform: scale(1.08); }
+    .hora { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--bordo); }
+    .paso h3 { font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -.02em; line-height: 1.2; margin: 6px 0 10px; }
+    .paso p { margin: 0 0 10px; color: #2E3A35; font-size: 17px; }
+    .puntos { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .puntos li { padding-left: 26px; position: relative; color: #2E3A35; }
+    .puntos li::before { content: "✓"; position: absolute; left: 0; color: var(--bordo); font-weight: 800; }
+    kbd { font: 600 12px/1 ui-monospace, monospace; background: #fff; border: 1px solid var(--borde); border-bottom-width: 2px; border-radius: 5px; padding: 3px 6px; }
+    .video { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--borde); background: #fff;
+             box-shadow: 0 24px 50px -24px rgba(51,41,44,.45); }
+    .video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #fff; }
+    .video .chapa { position: absolute; left: 12px; bottom: 12px; background: rgba(51,41,44,.85); color: #fff; font-size: 12px; font-weight: 600;
+                    padding: 5px 10px; border-radius: 999px; pointer-events: none; }
+    .video button { position: absolute; right: 12px; bottom: 12px; border: 0; border-radius: 999px; background: rgba(51,41,44,.85); color: #fff;
+                    font: 600 12px Inter, sans-serif; padding: 6px 12px; cursor: pointer; }
 
-    figure { margin: 26px 0 0; }
-    figure img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--borde);
-                 box-shadow: 0 18px 40px -18px rgba(51,41,44,.35); background: #fff; }
-    figcaption { font-size: 14px; color: var(--apagado); margin-top: 10px; }
-    .dos { display: grid; gap: 22px; grid-template-columns: 1fr; }
-    @media (min-width: 900px) { .dos { grid-template-columns: 1fr 1fr; } }
-    .mail { display: grid; gap: 32px; align-items: start; grid-template-columns: 1fr; }
-    @media (min-width: 900px) { .mail { grid-template-columns: 1fr 1fr; } }
-    .mail figure img { max-height: 1100px; object-fit: cover; object-position: top; }
+    /* ---------- Por qué es buena ---------- */
+    .tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 30px; }
+    .tarjeta { background: #fff; border: 1px solid var(--borde); border-radius: 16px; padding: 22px; transition: transform .25s, box-shadow .25s; }
+    .tarjeta:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -22px rgba(51,41,44,.45); }
+    .tarjeta .icono { font-size: 30px; }
+    .tarjeta h4 { margin: 10px 0 6px; font-size: 18px; }
+    .tarjeta p { margin: 0; color: #3D4944; font-size: 15px; }
+    .galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 26px; }
+    .galeria figure { margin: 0; }
+    .galeria img { width: 100%; border-radius: 12px; border: 1px solid var(--borde); display: block; }
+    .galeria figcaption { font-size: 14px; color: var(--apagado); margin-top: 6px; }
+    footer { margin-top: 90px; padding: 34px 0 50px; border-top: 1px solid var(--borde); color: var(--apagado); font-size: 15px; }
 
-    footer { margin-top: 80px; padding: 36px 0 48px; border-top: 1px solid var(--borde); color: var(--apagado); font-size: 15px; }
+    /* ---------- Aparecer al bajar ---------- */
+    .aparece { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+    .aparece.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .aparece { opacity: 1; transform: none; transition: none; }
+      .marca img { animation: none; }
+      html { scroll-behavior: auto; }
+    }
   </style>
 </head>
 <body>
@@ -55,149 +90,197 @@
 <header class="tapa">
   <div class="ancho">
     <div class="marca"><img src="img/logo.svg" alt=""><span>Pick</span></div>
-    <h1>El sistema de un súper y fiambrería, hecho a medida.</h1>
-    <p>Venta en caja rápida (también sin internet), caja con arqueo ciego, inventario con balanza, promos, pagos y un resumen que dice qué se vende y cuánto se gana. Para varias sucursales, con permisos por persona.</p>
-    <span class="aviso">🧪 Página de muestra · todos los nombres, productos y números son inventados</span>
-    <nav class="indice" aria-label="Pantallas">
-      <a href="#venta">Venta</a><a href="#caja">Caja</a><a href="#resumen">Resumen</a><a href="#inventario">Inventario</a>
-      <a href="#finanzas">Finanzas</a><a href="#mail">Mail de cierre</a><a href="#personas">Personas y sucursales</a>
-    </nav>
+    <h1>Un día en el súper, <em>con Pick</em>.</h1>
+    <p class="bajada">El sistema hecho a medida para un supermercado y fiambrería con varias sucursales: venta rápida (también sin internet), caja con arqueo ciego, inventario con balanza, promos, pagos, copias de seguridad y un resumen que dice qué se vende y cuánto se gana.</p>
+    <span class="aviso">🧪 Todo lo que se ve es de prueba: nombres, productos y números inventados</span><br>
+    <a class="boton" href="#recorrido">▶ Ver el recorrido</a>
+    <div class="numeros">
+      <div class="numero"><b data-contar="598">0</b><span>pruebas automáticas que se corren en cada cambio</span></div>
+      <div class="numero"><b>0</b><span>ventas perdidas si se corta internet</span></div>
+      <div class="numero"><b data-contar="2">0</b><span>teclas para cobrar: <kbd>F1</kbd> y <kbd>Enter</kbd></span></div>
+      <div class="numero"><b data-contar="1">0</b><span>copia de seguridad por día, sola, en Google Drive</span></div>
+    </div>
   </div>
 </header>
 
 <main class="ancho">
+  <h2 class="titulo-seccion aparece" id="recorrido">Un día en Pick, paso a paso</h2>
+  <p class="sub aparece">Desde que la cajera abre la caja hasta que la dueña mira cómo le fue. Cada video es Pick funcionando de verdad.</p>
 
-  <section class="pantalla" id="inicio">
-    <div class="etiqueta">Inicio</div>
-    <h2>Lo que hay que atender hoy, de un vistazo</h2>
-    <div class="texto">
-      <p>Cada persona entra con su usuario y elige en qué sucursal trabaja ese día. Dueños y encargados ven arriba lo urgente: pagos atrasados, faltantes, productos por vencer y qué conviene pedir.</p>
-      <ul class="puntos">
-        <li>Cada uno ve solo las secciones que tiene permitidas.</li>
-        <li>Estado de cada caja (abierta o cerrada) en chiquito, para dueños.</li>
-      </ul>
-    </div>
-    <figure><img src="img/02-inicio.jpg" alt="Pantalla de inicio de Pick con avisos y la tarjeta de Venta" loading="lazy" width="1440" height="900"></figure>
-  </section>
+  <div class="recorrido">
+    <div class="avance" aria-hidden="true"></div>
 
-  <section class="pantalla" id="venta">
-    <div class="etiqueta">Venta en caja</div>
-    <h2>Rápida para la cajera: escribir es buscar</h2>
-    <div class="texto">
-      <p>Se escribe o se escanea y Enter agrega el producto. Los de balanza se cobran escribiendo el importe que marca la balanza; Pick calcula los kilos para el stock. Combos y descuentos se aplican solos.</p>
-      <ul class="puntos">
-        <li>Efectivo, débito, crédito y transferencia (Mercado Pago, Cuenta DNI), también dividido.</li>
-        <li>Vuelto en vivo, y no cobra si en la caja no hay cambio.</li>
-        <li><b>Funciona sin internet</b>: guarda las ventas y las manda solas al volver la conexión.</li>
-      </ul>
-    </div>
-    <figure><img src="img/03-venta.jpg" alt="Pantalla de venta con un ticket armado y el vuelto calculado" loading="lazy" width="1440" height="900"></figure>
-    <div class="dos">
-      <figure><img src="img/04-venta-cobrar.jpg" alt="Ventanita de cobro con F1" loading="lazy" width="1440" height="900"><figcaption>F1 abre la ventanita de cobro: total grande, medio de pago y vuelto.</figcaption></figure>
-      <figure><img src="img/05-corregir.jpg" alt="Lista de ventas del turno para corregir" loading="lazy" width="1440" height="900"><figcaption>¿Se cobró mal? Se corrige con motivo: la venta original queda anulada y unida a la nueva.</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="pantalla" id="caja">
-    <div class="etiqueta">Caja</div>
-    <h2>Turnos, retiros y gastos, con arqueo ciego</h2>
-    <div class="texto">
-      <p>Cada cajera abre su turno con el fondo de cambio. Las ventas en efectivo y los vueltos se anotan solos; retiros, gastos e ingresos de cambio se cargan con un toque.</p>
-      <ul class="puntos">
-        <li>Al cerrar, la cajera cuenta sin ver lo esperado; el sistema calcula si falta o sobra.</li>
-        <li>Historial de cierres con filtro "solo con diferencia".</li>
-      </ul>
-    </div>
-    <div class="dos">
-      <figure><img src="img/12-caja.jpg" alt="Pantalla de caja abierta con efectivo, ventas y retiros" loading="lazy" width="1440" height="900"><figcaption>Lo que ve la dueña: efectivo en caja, vendido y cada movimiento.</figcaption></figure>
-      <figure><img src="img/13-cierres.jpg" alt="Historial de cierres de caja" loading="lazy" width="1440" height="900"><figcaption>Historial de cierres con faltantes y sobrantes.</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="pantalla" id="resumen">
-    <div class="etiqueta">Resumen</div>
-    <h2>Cuánto entra, cuánto sale y qué se vende</h2>
-    <div class="texto">
-      <p>Por día, semana, mes, trimestre o año, para todas las sucursales o una, comparado con el período anterior.</p>
-      <ul class="puntos">
-        <li>Ventas por día y por hora: cuándo poner más gente en la caja.</li>
-        <li>Podio de los más vendidos, los menos vendidos y lo que no se mueve hace 30 días.</li>
-        <li>Ganancia por tipo de producto y sugerencias de promos con un botón para crearlas.</li>
-      </ul>
-    </div>
-    <figure><img src="img/06-resumen.jpg" alt="Resumen con ingresos, gastos, gráfico de 7 días y alertas" loading="lazy" width="1440" height="900"></figure>
-    <figure><img src="img/07-resumen-podio.jpg" alt="Ventas por hora y podio de los más vendidos" loading="lazy" width="1440" height="900"><figcaption>Ventas por hora, el podio 🥇🥈🥉 y la cajera del mes (solo la ven los dueños).</figcaption></figure>
-  </section>
-
-  <section class="pantalla" id="inventario">
-    <div class="etiqueta">Inventario</div>
-    <h2>Stock por sucursal, vencimientos y promos</h2>
-    <div class="texto">
-      <p>Productos por unidad, por peso o por importe de balanza, cada tipo con su ícono. El stock solo cambia con movimientos que quedan registrados: ingresos, ajustes y ventas.</p>
-      <ul class="puntos">
-        <li>Faltantes, por vencer y sugerencia de pedido a cada proveedor.</li>
-        <li>Combos (2×1, picadas) y descuentos por tipo de producto.</li>
-        <li>Aumento de precios en bloque con vista previa (ideal para la inflación).</li>
-      </ul>
-    </div>
-    <figure><img src="img/08-inventario.jpg" alt="Lista de inventario con stock por sucursal" loading="lazy" width="1440" height="900"></figure>
-    <div class="dos">
-      <figure><img src="img/09-promos.jpg" alt="Pantalla de promos" loading="lazy" width="1440" height="900"><figcaption>Promos: combos y porcentajes, con vigencia y sucursales.</figcaption></figure>
-      <figure><img src="img/10-aumento.jpg" alt="Vista previa del aumento de precios en bloque" loading="lazy" width="1440" height="900"><figcaption>Aumento en bloque: avisa los de balanza y los que quedarían bajo el costo.</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="pantalla" id="finanzas">
-    <div class="etiqueta">Finanzas</div>
-    <h2>Pagos a hacer, sin que se pase ningún vencimiento</h2>
-    <div class="texto">
-      <p>Luz, alquiler, sueldos y proveedores, por sucursal o compartidos. Cada pago queda registrado; al pagar a un proveedor se puede cargar la mercadería que llegó.</p>
-      <ul class="puntos">
-        <li>Al día, vence pronto o atrasado, con colores.</li>
-        <li>Los pagos no se borran: si uno está mal, se anula con motivo.</li>
-      </ul>
-    </div>
-    <figure><img src="img/11-finanzas.jpg" alt="Pantalla de finanzas con pagos a hacer" loading="lazy" width="1440" height="900"></figure>
-  </section>
-
-  <section class="pantalla" id="mail">
-    <div class="mail">
+    <section class="paso aparece">
+      <span class="bolita">🔓</span>
       <div>
-        <div class="etiqueta">Mail de cierre</div>
-        <h2>Cada cierre de caja llega por mail</h2>
-        <div class="texto" style="grid-template-columns:1fr">
-          <p>Apenas la cajera cierra, a la dueña le llega el resumen del turno.</p>
-          <ul class="puntos">
-            <li>Si faltó o sobró plata, en grande.</li>
-            <li>Ventas por medio de pago, comparadas con la semana pasada.</li>
-            <li>"Para mirar": anuladas, corregidas, ventas sin internet y faltantes.</li>
-            <li>Qué se vendió por tipo, la hora más fuerte y la lista de tickets.</li>
-          </ul>
-        </div>
+        <div class="hora">8:00 · Abrir y cerrar la caja</div>
+        <h3>Cada cajera abre su turno. Al cerrar, cuenta sin ver cuánto tendría que haber.</h3>
+        <p>Es el <b>arqueo ciego</b>: la cajera escribe lo que contó y Pick calcula si falta o sobra. El resultado lo ven la dueña y la encargada, no la cajera.</p>
+        <ul class="puntos"><li>Fondo de cambio al abrir, con un festejo 🎉</li><li>Retiros, gastos e ingresos de cambio con motivo</li><li>Una caja por sucursal; un encargado puede cerrar la de otra persona</li></ul>
       </div>
-      <figure><img src="img/16-mail.jpg" alt="Mail de cierre de caja de ejemplo" loading="lazy" width="700"></figure>
-    </div>
-  </section>
+      <div class="video"><video src="videos/caja.webm" poster="videos/caja.jpg" muted loop playsinline preload="none"></video><span class="chapa">Abrir y cerrar (arqueo ciego)</span></div>
+    </section>
 
-  <section class="pantalla" id="personas">
-    <div class="etiqueta">Personas y sucursales</div>
-    <h2>Permisos por persona y quién está trabajando ahora</h2>
-    <div class="texto">
-      <p>Dueños, encargados y cajeros, con tres niveles por sección: ver, usar y administrar. Lo que alguien no tiene permitido, directamente no le aparece.</p>
-      <ul class="puntos">
-        <li>Las sucursales se crean desde el sistema, cada una con su color.</li>
-        <li>Se ve quién está trabajando en cada sucursal en este momento.</li>
-      </ul>
-    </div>
-    <div class="dos">
-      <figure><img src="img/15-usuarios.jpg" alt="Pantalla de usuarios y permisos" loading="lazy" width="1440" height="900"><figcaption>Usuarios y permisos.</figcaption></figure>
-      <figure><img src="img/14-sucursales.jpg" alt="Pantalla de sucursales con presencia" loading="lazy" width="1440" height="900"><figcaption>Sucursales y quién está trabajando.</figcaption></figure>
-    </div>
-  </section>
+    <section class="paso aparece">
+      <span class="bolita">🛒</span>
+      <div>
+        <div class="hora">8:05 · Primera venta</div>
+        <h3>Escribir es buscar. Enter agrega. <kbd>F1</kbd> cobra.</h3>
+        <p>La cajera no toca el mouse: escribe "yerba", Enter, elige cuántas. El jamón de la balanza se cobra escribiendo el importe que marca la balanza, y Pick calcula los kilos para el stock.</p>
+        <ul class="puntos"><li>Lector de código de barras: escanear y listo</li><li>Combos y descuentos se aplican solos</li><li>Efectivo, débito, crédito o transferencia (Mercado Pago, Cuenta DNI), también dividido</li><li>Calcula el vuelto, y no cobra si no hay cambio en la caja</li></ul>
+      </div>
+      <div class="video"><video src="videos/venta.webm" poster="videos/venta.jpg" muted loop playsinline preload="none"></video><span class="chapa">Venta completa con vuelto</span></div>
+    </section>
+
+    <section class="paso aparece">
+      <span class="bolita">💸</span>
+      <div>
+        <div class="hora">10:30 · Un gasto con la plata de la caja</div>
+        <h3>Vino el sodero: se anota el gasto sin salir de la venta.</h3>
+        <p>Los gastos que más se repiten aparecen de un toque. Se restan de lo que tiene que haber al cerrar, así no "falta" plata.</p>
+        <ul class="puntos"><li><kbd>F7</kbd> <b>Varios</b>: cobrar un importe suelto ("fiambre surtido") sin buscar el producto</li><li>Pago a proveedor, compras del local u otro</li></ul>
+      </div>
+      <div class="video"><video src="videos/gasto.webm" poster="videos/gasto.jpg" muted loop playsinline preload="none"></video><span class="chapa">Gasto desde Venta</span></div>
+    </section>
+
+    <section class="paso aparece">
+      <span class="bolita">✏️</span>
+      <div>
+        <div class="hora">12:00 · Se cobró mal</div>
+        <h3>Corregir una venta, con historial.</h3>
+        <p>Se abre la venta, se arregla y se escribe el motivo. La original queda anulada y unida a la nueva, con quién, cuándo y por qué. El stock y la caja quedan con la diferencia, en un solo paso.</p>
+        <ul class="puntos"><li>Las ventas nunca se borran</li><li>La corrección aparece en el Resumen y en el mail de cierre</li></ul>
+      </div>
+      <div class="video"><video src="videos/corregir.webm" poster="videos/corregir.jpg" muted loop playsinline preload="none"></video><span class="chapa">Corregir una venta</span></div>
+    </section>
+
+    <section class="paso aparece">
+      <span class="bolita">📴</span>
+      <div>
+        <div class="hora">15:00 · Se cortó internet</div>
+        <h3>Se sigue vendiendo. Cuando vuelve, las ventas se mandan solas.</h3>
+        <p>Pick guarda las ventas en la compu de la caja y las manda apenas vuelve la conexión, sin repetir ninguna. Un cartelito avisa cuántas quedan por enviar.</p>
+        <ul class="puntos"><li>Se instala como app en las cajas</li><li>Cada venta tiene un código único: aunque se mande dos veces, se guarda una sola</li></ul>
+      </div>
+      <div class="video"><video src="videos/sin-internet.webm" poster="videos/sin-internet.jpg" muted loop playsinline preload="none"></video><span class="chapa">Venta sin internet</span></div>
+    </section>
+
+    <section class="paso aparece">
+      <span class="bolita">📧</span>
+      <div>
+        <div class="hora">20:00 · Cierre de caja</div>
+        <h3>A la dueña le llega el mail del cierre al instante.</h3>
+        <p>Si faltó o sobró plata, en grande. Ventas por medio de pago comparadas con la semana pasada, qué se vendió, la hora más fuerte y lo que hay que mirar: anuladas, correcciones y faltantes.</p>
+      </div>
+      <div class="video"><video src="videos/mail.webm" poster="videos/mail.jpg" muted loop playsinline preload="none"></video><span class="chapa">Mail de cierre</span></div>
+    </section>
+
+    <section class="paso aparece">
+      <span class="bolita">📊</span>
+      <div>
+        <div class="hora">De noche · ¿Cómo nos fue?</div>
+        <h3>El Resumen: cuánto entró, cuánto salió y qué se vende.</h3>
+        <p>Por día, semana, mes, trimestre o año, con todas las sucursales o una. Dividido en pestañas: General, Productos, Horarios y equipo, y Sugerencias.</p>
+        <ul class="puntos"><li>Podio 🥇🥈🥉 de los más vendidos, y también los menos vendidos</li><li>Ventas por hora: cuándo poner más gente</li><li>Promos sugeridas, con un botón para crearlas</li></ul>
+      </div>
+      <div class="video"><video src="videos/resumen.webm" poster="videos/resumen.jpg" muted loop playsinline preload="none"></video><span class="chapa">Resumen con pestañas</span></div>
+    </section>
+
+    <section class="paso aparece">
+      <span class="bolita">📦</span>
+      <div>
+        <div class="hora">El lunes · Inventario</div>
+        <h3>Precios, stock y aumentos en bloque.</h3>
+        <p>Búsqueda instantánea, filtro por tipo, orden tocando el encabezado. Con la inflación, el <b>aumento en bloque</b> sube un % a todo un tipo o a un proveedor, con vista previa y avisando lo que hay que cambiar en la balanza.</p>
+      </div>
+      <div class="video"><video src="videos/inventario.webm" poster="videos/inventario.jpg" muted loop playsinline preload="none"></video><span class="chapa">Inventario y aumento de precios</span></div>
+    </section>
+
+    <section class="paso aparece">
+      <span class="bolita">⬆️</span>
+      <div>
+        <div class="hora">El primer día · Pasarse desde el sistema anterior</div>
+        <h3>Se suben los productos del sistema viejo y listo.</h3>
+        <p>El reporte de productos del sistema anterior (o un Excel en CSV) entra con vista previa: qué se agrega, qué cambia de precio y qué tiene problemas. Importar dos veces no duplica nada.</p>
+      </div>
+      <div class="video"><video src="videos/importar.webm" poster="videos/importar.jpg" muted loop playsinline preload="none"></video><span class="chapa">Importar productos</span></div>
+    </section>
+  </div>
+
+  <h2 class="titulo-seccion aparece">Por qué es un buen sistema</h2>
+  <p class="sub aparece">Lo que no se ve en los videos, pero es lo que más importa cuando se maneja la plata de un negocio.</p>
+  <div class="tarjetas">
+    <div class="tarjeta aparece"><div class="icono">🧮</div><h4>La plata cuadra al centavo</h4><p>Nada de redondeos raros: los importes se guardan exactos, y cobrar descuenta stock y anota la caja en una sola operación. O se guarda todo, o nada.</p></div>
+    <div class="tarjeta aparece"><div class="icono">📜</div><h4>Nada se borra</h4><p>Ventas, pagos y movimientos quedan como historial. Las correcciones se anulan con motivo, quién y cuándo.</p></div>
+    <div class="tarjeta aparece"><div class="icono">🔐</div><h4>Cada uno ve lo suyo</h4><p>Permisos por persona y por sección: ver, usar o administrar. Lo que alguien no puede usar, ni le aparece.</p></div>
+    <div class="tarjeta aparece"><div class="icono">💾</div><h4>Copias todos los días</h4><p>Una copia de seguridad diaria, verificada y subida a Google Drive. Una vez por mes se prueba que se puede restaurar.</p></div>
+    <div class="tarjeta aparece"><div class="icono">🏪</div><h4>Varias sucursales</h4><p>Cada sucursal con su caja, su stock y su color. La dueña mira todas juntas o una sola.</p></div>
+    <div class="tarjeta aparece"><div class="icono">✅</div><h4>Probado a fondo</h4><p>598 pruebas automáticas recorren todo, desde una venta hasta un turno completo en un navegador de verdad, antes de cada cambio.</p></div>
+  </div>
+
+  <h2 class="titulo-seccion aparece">Más pantallas</h2>
+  <div class="galeria">
+    <figure class="aparece"><img src="img/11-finanzas.jpg" alt="Finanzas: pagos a hacer" loading="lazy"><figcaption>Finanzas: pagos a hacer, al día, por vencer y atrasados.</figcaption></figure>
+    <figure class="aparece"><img src="img/13-cierres.jpg" alt="Historial de cierres de caja" loading="lazy"><figcaption>Historial de cierres, con faltantes y sobrantes.</figcaption></figure>
+    <figure class="aparece"><img src="img/15-usuarios.jpg" alt="Usuarios y permisos" loading="lazy"><figcaption>Personas y permisos por sección.</figcaption></figure>
+    <figure class="aparece"><img src="img/14-sucursales.jpg" alt="Sucursales" loading="lazy"><figcaption>Sucursales y quién está trabajando ahora.</figcaption></figure>
+  </div>
 
   <footer>
-    <p><b>Pick</b> · hecho con Python y Django. Esta página muestra capturas con datos inventados; el sistema de verdad es de uso interno.</p>
+    <p><b>Pick</b> · hecho con Python y Django. Esta página muestra videos y capturas con datos inventados; el sistema de verdad es de uso interno.</p>
   </footer>
 </main>
+
+<script>
+  (function () {
+    const reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Aparecer al bajar.
+    const aparecer = new IntersectionObserver((entradas) => entradas.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("visible"); e.target.classList.add("visto"); aparecer.unobserve(e.target); }
+    }), { threshold: 0.15 });
+    document.querySelectorAll(".aparece").forEach((el) => aparecer.observe(el));
+
+    // Los videos se reproducen solos cuando se ven, y se pausan cuando no (ahorra datos y batería).
+    const videos = new IntersectionObserver((entradas) => entradas.forEach((e) => {
+      const v = e.target;
+      if (e.isIntersecting && !reducir && !v.dataset.pausado) { v.play().catch(() => {}); } else { v.pause(); }
+    }), { threshold: 0.45 });
+    document.querySelectorAll(".video video").forEach((v) => {
+      videos.observe(v);
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = reducir ? "▶ Reproducir" : "⏸ Pausar";
+      if (reducir) v.dataset.pausado = "1";
+      b.addEventListener("click", () => {
+        if (v.paused) { delete v.dataset.pausado; v.play().catch(() => {}); b.textContent = "⏸ Pausar"; }
+        else { v.dataset.pausado = "1"; v.pause(); b.textContent = "▶ Reproducir"; }
+      });
+      v.parentElement.appendChild(b);
+    });
+
+    // La línea del recorrido avanza al bajar.
+    const recorrido = document.querySelector(".recorrido"), avance = document.querySelector(".avance");
+    const pintar = () => {
+      const r = recorrido.getBoundingClientRect(), mitad = window.innerHeight * 0.55;
+      avance.style.height = Math.max(0, Math.min(r.height - 20, mitad - r.top)) + "px";
+    };
+    window.addEventListener("scroll", pintar, { passive: true });
+    pintar();
+
+    // Números que cuentan.
+    const contar = new IntersectionObserver((entradas) => entradas.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target, fin = +el.dataset.contar, inicio = performance.now(), dura = reducir ? 0 : 1300;
+      const paso = (t) => {
+        const k = dura ? Math.min(1, (t - inicio) / dura) : 1;
+        el.textContent = Math.round(fin * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+      contar.unobserve(el);
+    }), { threshold: 0.6 });
+    document.querySelectorAll("[data-contar]").forEach((el) => contar.observe(el));
+  })();
+</script>
 </body>
 </html>
