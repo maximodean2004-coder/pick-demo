@@ -83,7 +83,9 @@
       .marca img { animation: none; }
       html { scroll-behavior: auto; }
     }
-  </style>
+    .video.video-celu { width: 290px; justify-self: center; border-radius: 34px; border: 8px solid #33292C; }
+    .video-celu video { aspect-ratio: 390 / 844; }
+</style>
 </head>
 <body>
 
@@ -95,7 +97,7 @@
     <span class="aviso">🧪 Todo lo que se ve es de prueba: nombres, productos y números inventados</span><br>
     <a class="boton" href="#recorrido">▶ Ver el recorrido</a>
     <div class="numeros">
-      <div class="numero"><b data-contar="598">0</b><span>pruebas automáticas que se corren en cada cambio</span></div>
+      <div class="numero"><b data-contar="678">0</b><span>pruebas automáticas que se corren en cada cambio</span></div>
       <div class="numero"><b>0</b><span>ventas perdidas si se corta internet</span></div>
       <div class="numero"><b data-contar="2">0</b><span>teclas para cobrar: <kbd>F1</kbd> y <kbd>Enter</kbd></span></div>
       <div class="numero"><b data-contar="1">0</b><span>copia de seguridad por día, sola, en Google Drive</span></div>
@@ -111,12 +113,23 @@
     <div class="avance" aria-hidden="true"></div>
 
     <section class="paso aparece">
+      <span class="bolita">👋</span>
+      <div>
+        <div class="hora">7:55 · Al entrar</div>
+        <h3>El Inicio dice qué atender hoy.</h3>
+        <p>«Buen día, Marta» con el clima, los <b>clientes de hoy</b> que suben solos, el gráfico de los últimos 7 días y la franja <b>Para atender hoy</b>: pagos que vencen, faltantes, lo que está por vencer y qué conviene pedir.</p>
+        <ul class="puntos"><li>Si hoy se supera el récord de ventas, hay festejo 🏆</li><li>Cada persona ve solo lo de sus secciones</li></ul>
+      </div>
+      <div class="video"><video src="videos/inicio.webm" poster="videos/inicio.jpg" muted loop playsinline preload="none"></video><span class="chapa">Inicio</span></div>
+    </section>
+
+    <section class="paso aparece">
       <span class="bolita">🔓</span>
       <div>
         <div class="hora">8:00 · Abrir y cerrar la caja</div>
         <h3>Cada cajera abre su turno. Al cerrar, cuenta sin ver cuánto tendría que haber.</h3>
         <p>Es el <b>arqueo ciego</b>: la cajera escribe lo que contó y Pick calcula si falta o sobra. El resultado lo ven la dueña y la encargada, no la cajera.</p>
-        <ul class="puntos"><li>Fondo de cambio al abrir, con un festejo 🎉</li><li>Retiros, gastos e ingresos de cambio con motivo</li><li>Una caja por sucursal; un encargado puede cerrar la de otra persona</li></ul>
+        <ul class="puntos"><li>Fondo de cambio al abrir, con un festejo 🎉</li><li>Al cerrar: cambio para la próxima caja y <b>plata apartada</b> para un pago (queda de recordatorio)</li><li>Retiros, gastos e ingresos de cambio con motivo</li><li>Una caja por sucursal; un encargado puede cerrar la de otra persona</li></ul>
       </div>
       <div class="video"><video src="videos/caja.webm" poster="videos/caja.jpg" muted loop playsinline preload="none"></video><span class="chapa">Abrir y cerrar (arqueo ciego)</span></div>
     </section>
@@ -144,6 +157,17 @@
     </section>
 
     <section class="paso aparece">
+      <span class="bolita">🧾</span>
+      <div>
+        <div class="hora">10:30 · Llegó el repartidor</div>
+        <h3>Se paga con la plata de la caja y la mercadería entra al stock.</h3>
+        <p>Un gasto de <b>Mercadería</b>: producto, cuántos y cuánto se pagó. En un solo paso sale la plata de la caja y entra el stock. Lo que más se compra aparece a mano.</p>
+        
+      </div>
+      <div class="video"><video src="videos/mercaderia.webm" poster="videos/mercaderia.jpg" muted loop playsinline preload="none"></video><span class="chapa">Gasto con mercadería</span></div>
+    </section>
+
+    <section class="paso aparece">
       <span class="bolita">✏️</span>
       <div>
         <div class="hora">12:00 · Se cobró mal</div>
@@ -152,6 +176,17 @@
         <ul class="puntos"><li>Las ventas nunca se borran</li><li>La corrección aparece en el Resumen y en el mail de cierre</li></ul>
       </div>
       <div class="video"><video src="videos/corregir.webm" poster="videos/corregir.jpg" muted loop playsinline preload="none"></video><span class="chapa">Corregir una venta</span></div>
+    </section>
+
+    <section class="paso aparece">
+      <span class="bolita">📒</span>
+      <div>
+        <div class="hora">12:00 · Fiado</div>
+        <h3>Los vecinos de siempre, con su cuenta.</h3>
+        <p>Se elige <b>📒 Fiado</b>, se escribe el nombre y Pick muestra cuánto debe (y avisa si se pasa del límite). Cuando viene a pagar, se cobra todo o una parte, con cualquier medio, y queda el historial.</p>
+        <ul class="puntos"><li>Recordatorio por WhatsApp con un toque</li><li>Aviso en el Inicio de quien no paga hace más de 30 días</li></ul>
+      </div>
+      <div class="video"><video src="videos/fiado.webm" poster="videos/fiado.jpg" muted loop playsinline preload="none"></video><span class="chapa">Fiado</span></div>
     </section>
 
     <section class="paso aparece">
@@ -190,10 +225,21 @@
       <span class="bolita">📦</span>
       <div>
         <div class="hora">El lunes · Inventario</div>
-        <h3>Precios, stock y aumentos en bloque.</h3>
-        <p>Búsqueda instantánea, filtro por tipo, orden tocando el encabezado. Con la inflación, el <b>aumento en bloque</b> sube un % a todo un tipo o a un proveedor, con vista previa y avisando lo que hay que cambiar en la balanza.</p>
+        <h3>Precios, stock y aumentos: como quieras.</h3>
+        <p>Búsqueda instantánea, filtro por tipo y <b>ordenar por lo que quieras</b> (precio, costo, margen, stock). Con la inflación, se arma la lista de un tipo o un proveedor, una regla (% o monto) completa cada precio y cualquiera se cambia a mano. Avisa lo que hay que cambiar en la balanza y lo que queda bajo el costo.</p>
       </div>
       <div class="video"><video src="videos/inventario.webm" poster="videos/inventario.jpg" muted loop playsinline preload="none"></video><span class="chapa">Inventario y aumento de precios</span></div>
+    </section>
+
+    <section class="paso aparece">
+      <span class="bolita">🚚</span>
+      <div>
+        <div class="hora">El martes · Llegó la mercadería</div>
+        <h3>Todo lo que llegó, sin límite, cada producto con su proveedor.</h3>
+        <p>Se busca el producto (o se pasa el lector), se escribe cuánto llegó y listo. O se suma de una vez todo lo de un proveedor o un tipo y se sacan los que no vinieron. El stock de ahora queda a la vista.</p>
+        
+      </div>
+      <div class="video"><video src="videos/ingreso.webm" poster="videos/ingreso.jpg" muted loop playsinline preload="none"></video><span class="chapa">Ingreso de mercadería</span></div>
     </section>
 
     <section class="paso aparece">
@@ -205,6 +251,28 @@
       </div>
       <div class="video"><video src="videos/importar.webm" poster="videos/importar.jpg" muted loop playsinline preload="none"></video><span class="chapa">Importar productos</span></div>
     </section>
+
+    <section class="paso aparece">
+      <span class="bolita">📱</span>
+      <div>
+        <div class="hora">Desde cualquier lado · Celular</div>
+        <h3>En el celular también.</h3>
+        <p>El menú se esconde con ☰ y las tablas se deslizan de costado. Para mirar el Inicio, el Resumen o el stock desde la casa.</p>
+        
+      </div>
+      <div class="video video-celu"><video src="videos/telefono.webm" poster="videos/telefono.jpg" muted loop playsinline preload="none"></video><span class="chapa">En el celular</span></div>
+    </section>
+
+    <section class="paso aparece">
+      <span class="bolita">🌙</span>
+      <div>
+        <div class="hora">De noche · A tu gusto</div>
+        <h3>Modo oscuro, volumen y teclas rápidas.</h3>
+        <p>Cada persona elige en <b>⚙️ Configuración</b> el modo claro u oscuro, el volumen de los sonidos y qué tecla hace qué en la caja (F1 cobrar, F7 Varios, F8 anular el ticket…).</p>
+        
+      </div>
+      <div class="video"><video src="videos/oscuro.webm" poster="videos/oscuro.jpg" muted loop playsinline preload="none"></video><span class="chapa">Modo oscuro y configuración</span></div>
+    </section>
   </div>
 
   <h2 class="titulo-seccion aparece">Por qué es un buen sistema</h2>
@@ -215,7 +283,7 @@
     <div class="tarjeta aparece"><div class="icono">🔐</div><h4>Cada uno ve lo suyo</h4><p>Permisos por persona y por sección: ver, usar o administrar. Lo que alguien no puede usar, ni le aparece.</p></div>
     <div class="tarjeta aparece"><div class="icono">💾</div><h4>Copias todos los días</h4><p>Una copia de seguridad diaria, verificada y subida a Google Drive. Una vez por mes se prueba que se puede restaurar.</p></div>
     <div class="tarjeta aparece"><div class="icono">🏪</div><h4>Varias sucursales</h4><p>Cada sucursal con su caja, su stock y su color. La dueña mira todas juntas o una sola.</p></div>
-    <div class="tarjeta aparece"><div class="icono">✅</div><h4>Probado a fondo</h4><p>598 pruebas automáticas recorren todo, desde una venta hasta un turno completo en un navegador de verdad, antes de cada cambio.</p></div>
+    <div class="tarjeta aparece"><div class="icono">✅</div><h4>Probado a fondo</h4><p>678 pruebas automáticas recorren todo, desde una venta hasta un turno completo en un navegador de verdad, antes de cada cambio.</p></div>
   </div>
 
   <h2 class="titulo-seccion aparece">Más pantallas</h2>
