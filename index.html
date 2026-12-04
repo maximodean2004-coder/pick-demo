@@ -85,6 +85,83 @@
     }
     .video.video-celu { width: 290px; justify-self: center; border-radius: 34px; border: 8px solid #33292C; }
     .video-celu video { aspect-ratio: 390 / 844; }
+
+    /* ---------- Demo para tocar ---------- */
+    .demo-seccion { margin-top: 70px; }
+    .demo { position: relative; margin-top: 26px; border-radius: 18px; overflow: hidden; border: 1px solid var(--borde);
+            background: #fff; box-shadow: 0 30px 64px -32px rgba(51,41,44,.55); }
+    .demo-top { display: flex; align-items: center; gap: 12px; background: var(--oscuro); color: #fff; padding: 12px 16px; flex-wrap: wrap; }
+    .demo-top .pts { display: flex; gap: 6px; }
+    .demo-top .pts i { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.25); }
+    .demo-top .buscar { flex: 1; min-width: 180px; }
+    .demo-top .buscar input { width: 100%; border: 0; border-radius: 10px; padding: 10px 14px; font: 500 15px Inter, sans-serif; color: var(--tinta); }
+    .demo-top .varios { border: 0; border-radius: 10px; background: #5B6760; color: #fff; font: 700 14px Inter, sans-serif; padding: 10px 14px; cursor: pointer; }
+    .demo-top .varios:hover { background: #6b7772; }
+    .demo-chips { display: flex; gap: 8px; flex-wrap: wrap; padding: 14px 16px 0; }
+    .demo-chip { border: 1px solid var(--borde); background: var(--crema); border-radius: 999px; padding: 7px 14px; font: 600 14px Inter, sans-serif; cursor: pointer; color: var(--tinta); }
+    .demo-chip.on { background: var(--bordo); color: #fff; border-color: var(--bordo); }
+    .demo-cuerpo { display: grid; gap: 16px; padding: 16px; }
+    @media (min-width: 820px) { .demo-cuerpo { grid-template-columns: 1fr 320px; } }
+    .demo-grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; align-content: start; max-height: 430px; overflow: auto; }
+    .demo-card { text-align: left; border: 1px solid var(--borde); border-radius: 12px; background: #fff; padding: 12px; cursor: pointer; transition: transform .12s, box-shadow .12s; font-family: inherit; }
+    .demo-card:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -12px rgba(51,41,44,.4); border-color: #d8cdb6; }
+    .demo-card .nom { font-weight: 600; font-size: 14px; display: block; min-height: 38px; color: var(--tinta); }
+    .demo-card .pre { color: var(--bordo); font-weight: 800; margin-top: 6px; display: block; font-size: 15px; }
+    .demo-card .bal { color: var(--apagado); font-size: 12px; font-weight: 600; }
+    .demo-ticket { border: 1px solid var(--borde); border-radius: 14px; display: flex; flex-direction: column; min-height: 320px; background: var(--crema); }
+    .demo-ticket .cab { padding: 12px 14px; border-bottom: 1px solid var(--borde); font-weight: 700; }
+    .demo-lineas { flex: 1; overflow: auto; padding: 6px 8px; margin: 0; list-style: none; }
+    .demo-lineas .vacio { color: var(--apagado); text-align: center; padding: 34px 10px; font-size: 14px; }
+    .demo-linea { display: grid; grid-template-columns: 1fr auto; gap: 4px; padding: 8px; border-radius: 10px; }
+    .demo-linea:hover { background: #fff; }
+    .demo-linea .n { font-size: 14px; color: var(--tinta); }
+    .demo-linea .sub { color: var(--apagado); font-size: 12px; }
+    .demo-linea .tot { font-weight: 700; text-align: right; }
+    .demo-linea .acc { display: flex; gap: 4px; align-items: center; margin-top: 4px; }
+    .demo-linea .acc button { width: 24px; height: 24px; border-radius: 7px; border: 1px solid var(--borde); background: #fff; cursor: pointer; font-weight: 700; line-height: 1; }
+    .demo-linea .quitar { border: 0; background: none; cursor: pointer; color: var(--apagado); font: 600 12px Inter, sans-serif; }
+    .demo-pie { border-top: 1px solid var(--borde); padding: 12px 14px; }
+    .demo-total { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; }
+    .demo-total b { font-size: 26px; letter-spacing: -.02em; }
+    .demo-cobrar { width: 100%; margin-top: 10px; border: 0; border-radius: 12px; background: #15803d; color: #fff; font: 800 18px Inter, sans-serif; padding: 14px; cursor: pointer; }
+    .demo-cobrar:hover { background: #166534; }
+    .demo-nota { color: var(--apagado); font-size: 13px; margin: 10px 0 0; text-align: center; }
+    .demo-exito { position: absolute; inset: 0; background: rgba(21,128,61,.97); color: #fff; display: grid; place-items: center; text-align: center;
+                  opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 5; }
+    .demo-exito.on { opacity: 1; }
+    .demo-exito .tic { font-size: 70px; animation: pop .4s ease; }
+    @keyframes pop { 0% { transform: scale(.3); opacity: 0 } 100% { transform: scale(1); opacity: 1 } }
+    .demo-modal { position: fixed; inset: 0; background: rgba(27,36,32,.5); display: none; place-items: center; z-index: 60; padding: 20px; }
+    .demo-modal.on { display: grid; }
+    .demo-modal .caja { background: #fff; border-radius: 16px; padding: 24px; width: min(360px, 92vw); text-align: center; }
+    .demo-modal h4 { margin: 0 0 14px; font-size: 20px; }
+    .demo-modal input { width: 100%; font: 800 30px Inter, sans-serif; text-align: center; border: 2px solid var(--borde); border-radius: 12px; padding: 12px; color: var(--tinta); }
+    .demo-modal .fila { display: flex; gap: 8px; margin-top: 16px; }
+    .demo-modal .fila button { flex: 1; border-radius: 10px; padding: 12px; font: 700 15px Inter, sans-serif; cursor: pointer; border: 1px solid var(--borde); background: #fff; color: var(--tinta); }
+    .demo-modal .fila .ok { background: var(--bordo); color: #fff; border-color: var(--bordo); }
+    @media (prefers-reduced-motion: reduce) { .demo-exito .tic { animation: none; } }
+    [hidden] { display: none !important; }
+    .demo-medios { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .demo-medios button { border: 1px solid var(--borde); background: #fff; border-radius: 9px; padding: 8px 10px; font: 600 13px Inter, sans-serif; cursor: pointer; color: var(--tinta); }
+    .demo-medios button.on { background: var(--bordo); color: #fff; border-color: var(--bordo); }
+    .demo-efectivo, .demo-dividido { margin-top: 10px; display: grid; gap: 8px; }
+    .demo-efectivo label, .demo-dividido label { font-size: 13px; color: var(--apagado); display: grid; gap: 4px; }
+    .demo-efectivo input, .demo-dividido input, .demo-dividido select { border: 1px solid var(--borde); border-radius: 9px; padding: 9px 11px; font: 700 15px Inter, sans-serif; color: var(--tinta); background: #fff; }
+    .demo-vuelto { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: var(--apagado); }
+    .demo-vuelto b { font-size: 18px; color: var(--tinta); }
+    @keyframes sac { 0%,100% { transform: translateX(0) } 25% { transform: translateX(-6px) } 75% { transform: translateX(6px) } }
+    /* Ver en grande (lightbox) */
+    .galeria figure { position: relative; }
+    .galeria img { cursor: zoom-in; }
+    .video video { cursor: zoom-in; }
+    .ampliar { position: absolute; right: 12px; top: 12px; border: 0; border-radius: 999px; background: rgba(51,41,44,.85); color: #fff; font: 600 12px Inter, sans-serif; padding: 6px 12px; cursor: pointer; z-index: 2; }
+    .ampliar:hover { background: rgba(51,41,44,.95); }
+    .lightbox { position: fixed; inset: 0; background: rgba(27,36,32,.9); display: none; place-items: center; z-index: 100; padding: 24px; }
+    .lightbox.on { display: grid; }
+    .lightbox .cont { max-width: 94vw; max-height: 92vh; text-align: center; }
+    .lightbox img, .lightbox video { max-width: 94vw; max-height: 84vh; border-radius: 12px; display: block; margin: 0 auto; background: #fff; box-shadow: 0 30px 80px -20px rgba(0,0,0,.7); }
+    .lightbox .cerrar { position: absolute; top: 18px; right: 22px; background: rgba(255,255,255,.16); color: #fff; border: 0; border-radius: 999px; width: 46px; height: 46px; font-size: 20px; cursor: pointer; }
+    .lightbox .pie { color: #eee; margin-top: 14px; font-size: 15px; }
 </style>
 </head>
 <body>
@@ -95,15 +172,64 @@
     <h1>Un día en el súper, <em>con Pick</em>.</h1>
     <p class="bajada">El sistema hecho a medida para un supermercado y fiambrería con varias sucursales: venta rápida (también sin internet), caja con arqueo ciego, inventario con balanza, promos, pagos, copias de seguridad y un resumen que dice qué se vende y cuánto se gana.</p>
     <span class="aviso">🧪 Todo lo que se ve es de prueba: nombres, productos y números inventados</span><br>
-    <a class="boton" href="#recorrido">▶ Ver el recorrido</a>
+    <a class="boton" href="#probar">🧪 Probar la demo</a>
+    <a class="boton" href="#recorrido" style="margin-left:10px;background:rgba(255,255,255,.1);box-shadow:none">▶ Ver el recorrido</a>
     <div class="numeros">
-      <div class="numero"><b data-contar="678">0</b><span>pruebas automáticas que se corren en cada cambio</span></div>
+      <div class="numero"><b data-contar="713">0</b><span>pruebas automáticas que se corren en cada cambio</span></div>
       <div class="numero"><b>0</b><span>ventas perdidas si se corta internet</span></div>
       <div class="numero"><b data-contar="2">0</b><span>teclas para cobrar: <kbd>F1</kbd> y <kbd>Enter</kbd></span></div>
       <div class="numero"><b data-contar="1">0</b><span>copia de seguridad por día, sola, en Google Drive</span></div>
     </div>
   </div>
 </header>
+
+<section class="ancho demo-seccion aparece" id="probar">
+  <h2 class="titulo-seccion" style="margin-top:0">🧪 Probá Pick acá mismo</h2>
+  <p class="sub">Una demo de mentira, solo para que la toques: agregá productos, usá <kbd>F7</kbd> 📦 Varios, los de verdulería y fiambrería se cobran por importe (balanza), elegí cómo paga (efectivo con vuelto, tarjeta, transferencia o dividido) y cobrá con <kbd>F1</kbd>. No guarda nada y todo es inventado. (También: escribí una letra y salta al buscador, como en la caja de verdad.) Más abajo, tocá cualquier captura o video para verlo en grande.</p>
+  <div class="demo" id="demo">
+    <div class="demo-top">
+      <span class="pts"><i></i><i></i><i></i></span>
+      <span class="buscar"><input id="demo-buscar" type="search" placeholder="Escribí para buscar un producto…" autocomplete="off" aria-label="Buscar producto"></span>
+      <button class="varios" id="demo-varios">📦 Varios</button>
+    </div>
+    <div class="demo-chips" id="demo-chips"></div>
+    <div class="demo-cuerpo">
+      <div class="demo-grilla" id="demo-grilla"></div>
+      <aside class="demo-ticket">
+        <div class="cab">🧾 Ticket</div>
+        <ul class="demo-lineas" id="demo-lineas"></ul>
+        <div class="demo-pie">
+          <div class="demo-total"><span>Total</span><b id="demo-total">$ 0</b></div>
+          <div class="demo-medios" id="demo-medios">
+            <button data-medio="efectivo" class="on">💵 Efectivo</button>
+            <button data-medio="debito">💳 Débito</button>
+            <button data-medio="credito">💳 Crédito</button>
+            <button data-medio="transferencia">📱 Transf./MP</button>
+            <button data-medio="dividido">➗ Dividido</button>
+          </div>
+          <div class="demo-efectivo" id="demo-efectivo">
+            <label>Paga con <input id="demo-pagacon" inputmode="decimal" placeholder="0" autocomplete="off"></label>
+            <div class="demo-vuelto">Vuelto <b id="demo-vuelto">$ 0</b></div>
+          </div>
+          <div class="demo-dividido" id="demo-dividido" hidden>
+            <label>Parte en efectivo <input id="demo-div-efe" inputmode="decimal" placeholder="0" autocomplete="off"></label>
+            <label>El resto en <select id="demo-div-resto"><option>Débito</option><option>Crédito</option><option>Transferencia / MP</option></select></label>
+            <div class="demo-vuelto">Con tarjeta/transf. <b id="demo-div-resto-monto">$ 0</b></div>
+          </div>
+          <button class="demo-cobrar" id="demo-cobrar">Cobrar (F1)</button>
+          <p class="demo-nota">Es una demo: no cobra nada de verdad 🙂</p>
+        </div>
+      </aside>
+    </div>
+    <div class="demo-exito" id="demo-exito"><div><div class="tic">✓</div><div style="font-size:22px;font-weight:800" id="demo-exito-txt">¡Cobrado!</div></div></div>
+  </div>
+</section>
+
+<div class="demo-modal" id="demo-modal"><div class="caja">
+  <h4 id="demo-modal-tit">¿Cuánto sale?</h4>
+  <input id="demo-modal-input" type="text" inputmode="decimal" placeholder="0" aria-label="Importe">
+  <div class="fila"><button id="demo-modal-cancel">Cancelar</button><button class="ok" id="demo-modal-ok">Agregar</button></div>
+</div></div>
 
 <main class="ancho">
   <h2 class="titulo-seccion aparece" id="recorrido">Un día en Pick, paso a paso</h2>
@@ -283,7 +409,7 @@
     <div class="tarjeta aparece"><div class="icono">🔐</div><h4>Cada uno ve lo suyo</h4><p>Permisos por persona y por sección: ver, usar o administrar. Lo que alguien no puede usar, ni le aparece.</p></div>
     <div class="tarjeta aparece"><div class="icono">💾</div><h4>Copias todos los días</h4><p>Una copia de seguridad diaria, verificada y subida a Google Drive. Una vez por mes se prueba que se puede restaurar.</p></div>
     <div class="tarjeta aparece"><div class="icono">🏪</div><h4>Varias sucursales</h4><p>Cada sucursal con su caja, su stock y su color. La dueña mira todas juntas o una sola.</p></div>
-    <div class="tarjeta aparece"><div class="icono">✅</div><h4>Probado a fondo</h4><p>678 pruebas automáticas recorren todo, desde una venta hasta un turno completo en un navegador de verdad, antes de cada cambio.</p></div>
+    <div class="tarjeta aparece"><div class="icono">✅</div><h4>Probado a fondo</h4><p>713 pruebas automáticas recorren todo, desde una venta hasta un turno completo en un navegador de verdad, antes de cada cambio.</p></div>
   </div>
 
   <h2 class="titulo-seccion aparece">Más pantallas</h2>
@@ -348,6 +474,245 @@
       contar.unobserve(el);
     }), { threshold: 0.6 });
     document.querySelectorAll("[data-contar]").forEach((el) => contar.observe(el));
+  })();
+</script>
+
+<script>
+  /* Demo para tocar: todo inventado, no guarda ni cobra nada. */
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    if (!$("demo")) return;
+    const pesos = (n) => "$ " + Math.round(n).toLocaleString("es-AR");
+    const sinTildes = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+    const P = [
+      { n: "Yerba Serrana 1 kg", p: 3200, t: "Almacén" },
+      { n: "Fideos tirabuzón 500 g", p: 1100, t: "Almacén" },
+      { n: "Arroz largo fino 1 kg", p: 1500, t: "Almacén" },
+      { n: "Azúcar 1 kg", p: 1600, t: "Almacén" },
+      { n: "Galletitas surtidas", p: 1400, t: "Almacén" },
+      { n: "Pan flauta", p: 900, t: "Almacén" },
+      { n: "Gaseosa cola 2,25 L", p: 3500, t: "Bebidas" },
+      { n: "Agua mineral 2 L", p: 1300, t: "Bebidas" },
+      { n: "Cerveza rubia 1 L", p: 2600, t: "Bebidas" },
+      { n: "Jugo de naranja 1 L", p: 1800, t: "Bebidas" },
+      { n: "Tomate redondo", p: 1900, t: "Verdulería", bal: true },
+      { n: "Papa negra", p: 1200, t: "Verdulería", bal: true },
+      { n: "Banana", p: 2100, t: "Verdulería", bal: true },
+      { n: "Manzana roja", p: 2400, t: "Verdulería", bal: true },
+      { n: "Jamón cocido", p: 9800, t: "Fiambrería", bal: true },
+      { n: "Queso cremoso", p: 11200, t: "Fiambrería", bal: true },
+      { n: "Salame", p: 14500, t: "Fiambrería", bal: true },
+      { n: "Mortadela", p: 6900, t: "Fiambrería", bal: true },
+    ];
+    const TIPOS = ["⭐ Frecuentes", "Verdulería", "Fiambrería", "Almacén", "Bebidas"];
+    let tipo = "⭐ Frecuentes", filtro = "", ticket = [];
+
+    const chips = $("demo-chips");
+    TIPOS.forEach((t) => {
+      const b = document.createElement("button");
+      b.className = "demo-chip" + (t === tipo ? " on" : "");
+      b.textContent = t;
+      b.onclick = () => { tipo = t; [...chips.children].forEach((c) => c.classList.toggle("on", c.textContent === t)); pintarGrilla(); };
+      chips.appendChild(b);
+    });
+
+    const grilla = $("demo-grilla");
+    function visibles() {
+      if (filtro) return P.filter((x) => sinTildes(x.n).includes(sinTildes(filtro)));   // buscar en todo
+      return P.filter((x) => tipo === "⭐ Frecuentes" || x.t === tipo);
+    }
+    function pintarGrilla() {
+      grilla.innerHTML = "";
+      const v = visibles();
+      if (!v.length) { grilla.innerHTML = '<p style="color:var(--apagado);padding:20px">No hay productos con eso.</p>'; return; }
+      v.forEach((x) => {
+        const c = document.createElement("button");
+        c.className = "demo-card";
+        c.innerHTML = '<span class="nom">' + x.n + "</span>" +
+          (x.bal ? '<span class="pre">' + pesos(x.p) + ' <span class="bal">/ kg · por balanza</span></span>'
+                 : '<span class="pre">' + pesos(x.p) + "</span>");
+        c.onclick = () => agregar(x);
+        grilla.appendChild(c);
+      });
+    }
+
+    function agregar(x) {
+      if (x.bal) { abrirVarios("¿Cuánto sale? · " + x.n, x.n + " (balanza)"); return; }
+      const l = ticket.find((t) => t.n === x.n && !t.imp);
+      if (l) l.cant++; else ticket.push({ n: x.n, p: x.p, cant: 1 });
+      pintarTicket(); beep(880);
+    }
+    function agregarImporte(nombre, imp) { ticket.push({ n: nombre, imp: imp, cant: 1 }); pintarTicket(); beep(880); }
+
+    const lineas = $("demo-lineas");
+    function total() { return ticket.reduce((a, l) => a + (l.imp ? l.imp : l.p * l.cant), 0); }
+    function pintarTicket() {
+      lineas.innerHTML = "";
+      if (!ticket.length) lineas.innerHTML = '<li class="vacio">Tocá un producto para agregarlo 👆</li>';
+      ticket.forEach((l, i) => {
+        const tot = l.imp ? l.imp : l.p * l.cant;
+        const li = document.createElement("li");
+        li.className = "demo-linea";
+        const acc = l.imp ? "" : '<div class="acc"><button data-m="-' + i + '">−</button><span>' + l.cant + '</span><button data-m="+' + i + '">+</button></div>';
+        li.innerHTML = '<div><div class="n">' + l.n + "</div>" + (l.imp ? '<div class="sub">importe libre</div>' : "") + acc +
+          '</div><div><div class="tot">' + pesos(tot) + '</div><button class="quitar" data-x="' + i + '">✕ quitar</button></div>';
+        lineas.appendChild(li);
+      });
+      lineas.querySelectorAll("[data-m]").forEach((b) => b.onclick = () => {
+        const s = b.dataset.m, i = +s.slice(1);
+        if (s[0] === "+") ticket[i].cant++; else { ticket[i].cant--; if (ticket[i].cant <= 0) ticket.splice(i, 1); }
+        pintarTicket();
+      });
+      lineas.querySelectorAll("[data-x]").forEach((b) => b.onclick = () => { ticket.splice(+b.dataset.x, 1); pintarTicket(); });
+      $("demo-total").textContent = pesos(total());
+      refrescarPago();
+    }
+
+    const modal = $("demo-modal");
+    let variosNombre = "Varios 📦";
+    function abrirVarios(tit, nombre) {
+      variosNombre = nombre || "Varios 📦";
+      $("demo-modal-tit").textContent = tit || "¿Cuánto sale?";
+      $("demo-modal-input").value = "";
+      modal.classList.add("on");
+      setTimeout(() => $("demo-modal-input").focus(), 30);
+    }
+    function cerrarVarios() { modal.classList.remove("on"); }
+    function confirmarVarios() {
+      const imp = Math.round(Number(($("demo-modal-input").value || "").replace(/\./g, "").replace(",", ".")));
+      if (imp > 0) agregarImporte(variosNombre, imp);
+      cerrarVarios();
+    }
+    $("demo-varios").onclick = () => abrirVarios("¿Cuánto sale? · Varios", "Varios 📦");
+    $("demo-modal-cancel").onclick = cerrarVarios;
+    $("demo-modal-ok").onclick = confirmarVarios;
+    $("demo-modal-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); confirmarVarios(); }
+      if (e.key === "Escape") cerrarVarios();
+    });
+    modal.addEventListener("click", (e) => { if (e.target === modal) cerrarVarios(); });
+
+    // ----- Medios de pago (como en la caja de verdad) -----
+    let medio = "efectivo";
+    const medios = $("demo-medios"), secEfe = $("demo-efectivo"), secDiv = $("demo-dividido");
+    const parse = (s) => Number((s || "").replace(/\./g, "").replace(",", ".")) || 0;
+    function elegirMedio(m) {
+      medio = m;
+      [...medios.children].forEach((b) => b.classList.toggle("on", b.dataset.medio === m));
+      secEfe.hidden = m !== "efectivo";
+      secDiv.hidden = m !== "dividido";
+      refrescarPago();
+    }
+    [...medios.children].forEach((b) => b.onclick = () => elegirMedio(b.dataset.medio));
+    function refrescarPago() {
+      const t = total();
+      if (medio === "efectivo") { const pc = parse($("demo-pagacon").value); $("demo-vuelto").textContent = pesos(pc > t ? pc - t : 0); }
+      if (medio === "dividido") { const efe = Math.min(parse($("demo-div-efe").value), t); $("demo-div-resto-monto").textContent = pesos(Math.max(0, t - efe)); }
+    }
+    $("demo-pagacon").addEventListener("input", refrescarPago);
+    $("demo-div-efe").addEventListener("input", refrescarPago);
+    function sacudir() { const c = $("demo-cobrar"); c.style.animation = "none"; void c.offsetWidth; c.style.animation = "sac .3s"; }
+
+    function cobrar() {
+      if (!ticket.length) { beep(200); return; }
+      const t = total();
+      let detalle = "";
+      if (medio === "efectivo") {
+        const pc = parse($("demo-pagacon").value);
+        if (pc && pc < t) { sacudir(); beep(200); return; }   // "paga con" menos que el total: no cobra
+        detalle = "Efectivo" + (pc > t ? " · vuelto " + pesos(pc - t) : "");
+      } else if (medio === "dividido") {
+        const efe = Math.min(parse($("demo-div-efe").value), t), resto = t - efe;
+        detalle = pesos(efe) + " efectivo + " + pesos(resto) + " " + $("demo-div-resto").value;
+      } else {
+        detalle = { debito: "Débito", credito: "Crédito", transferencia: "Transferencia / MP" }[medio];
+      }
+      const ex = $("demo-exito");
+      $("demo-exito-txt").innerHTML = "¡Cobrado! " + pesos(t) + '<div style="font-size:15px;font-weight:600;margin-top:6px;opacity:.9">' + detalle + "</div>";
+      ex.classList.add("on"); beep(660); setTimeout(() => beep(990), 120);
+      ticket = []; $("demo-pagacon").value = ""; $("demo-div-efe").value = "";
+      pintarTicket();
+      setTimeout(() => ex.classList.remove("on"), 1800);
+    }
+    $("demo-cobrar").onclick = cobrar;
+    $("demo-buscar").addEventListener("input", (e) => { filtro = e.target.value; pintarGrilla(); });
+
+    let ac;
+    function beep(f) {
+      try {
+        ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.frequency.value = f; o.connect(g); g.connect(ac.destination);
+        g.gain.value = 0.06; o.start();
+        g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.12);
+        o.stop(ac.currentTime + 0.13);
+      } catch (e) { /* sin sonido */ }
+    }
+
+    // Teclas F1/F7 y "escribir es buscar", solo cuando la demo está a la vista.
+    let visible = false;
+    new IntersectionObserver((es) => es.forEach((e) => (visible = e.isIntersecting)), { threshold: 0.3 }).observe($("demo"));
+    document.addEventListener("keydown", (e) => {
+      if (modal.classList.contains("on") || !visible) return;
+      if (e.key === "F1") { e.preventDefault(); cobrar(); }
+      else if (e.key === "F7") { e.preventDefault(); abrirVarios("¿Cuánto sale? · Varios", "Varios 📦"); }
+      else if (/^[a-zA-Z0-9ñÑ]$/.test(e.key) && document.activeElement !== $("demo-buscar")) { $("demo-buscar").focus(); }
+    });
+
+    pintarGrilla(); pintarTicket();
+  })();
+</script>
+
+<script>
+  /* Ver en grande: capturas y videos se abren a pantalla casi completa. */
+  (function () {
+    const lb = document.createElement("div");
+    lb.className = "lightbox";
+    lb.innerHTML = '<button class="cerrar" aria-label="Cerrar">✕</button><div class="cont"></div>';
+    document.body.appendChild(lb);
+    const cont = lb.querySelector(".cont");
+    function abrir(nodo, pie) {
+      cont.innerHTML = "";
+      cont.appendChild(nodo);
+      if (pie) { const p = document.createElement("div"); p.className = "pie"; p.textContent = pie; cont.appendChild(p); }
+      lb.classList.add("on");
+    }
+    function cerrar() {
+      lb.classList.remove("on");
+      const v = cont.querySelector("video"); if (v) v.pause();
+      cont.innerHTML = "";
+    }
+    lb.querySelector(".cerrar").onclick = cerrar;
+    lb.addEventListener("click", (e) => { if (e.target === lb) cerrar(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrar(); });
+
+    // Capturas de la galería.
+    document.querySelectorAll(".galeria img").forEach((img) => {
+      img.addEventListener("click", () => {
+        const big = document.createElement("img");
+        big.src = img.src; big.alt = img.alt || "";
+        const cap = img.closest("figure").querySelector("figcaption");
+        abrir(big, cap ? cap.textContent : "");
+      });
+    });
+
+    // Videos del recorrido: botón ⤢ y clic en el video.
+    document.querySelectorAll(".video").forEach((caja) => {
+      const v = caja.querySelector("video"), chapa = caja.querySelector(".chapa");
+      const verGrande = () => {
+        const big = document.createElement("video");
+        big.src = v.getAttribute("src"); big.controls = true; big.autoplay = true; big.loop = true;
+        big.muted = false; big.playsInline = true;
+        abrir(big, chapa ? chapa.textContent : "");
+        big.play().catch(() => {});
+      };
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "ampliar"; b.textContent = "⤢ Agrandar";
+      b.addEventListener("click", verGrande);
+      v.addEventListener("click", verGrande);
+      caja.appendChild(b);
+    });
   })();
 </script>
 </body>
