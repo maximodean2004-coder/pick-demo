@@ -162,6 +162,30 @@
     .lightbox img, .lightbox video { max-width: 94vw; max-height: 84vh; border-radius: 12px; display: block; margin: 0 auto; background: #fff; box-shadow: 0 30px 80px -20px rgba(0,0,0,.7); }
     .lightbox .cerrar { position: absolute; top: 18px; right: 22px; background: rgba(255,255,255,.16); color: #fff; border: 0; border-radius: 999px; width: 46px; height: 46px; font-size: 20px; cursor: pointer; }
     .lightbox .pie { color: #eee; margin-top: 14px; font-size: 15px; }
+    /* Demo de Caja */
+    .caja-cuerpo { padding: 18px; }
+    .caja-grid { display: grid; gap: 16px; } @media (min-width: 760px) { .caja-grid { grid-template-columns: 1fr 300px; } }
+    .caja-fondo { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+    .caja-fondo label { display: grid; gap: 6px; font-size: 14px; color: var(--apagado); }
+    .caja-fondo input { border: 1px solid var(--borde); border-radius: 10px; padding: 11px 13px; font: 700 18px Inter, sans-serif; color: var(--tinta); width: 170px; }
+    .caja-boton { border: 0; border-radius: 11px; background: var(--bordo); color: #fff; font: 800 16px Inter, sans-serif; padding: 12px 20px; cursor: pointer; }
+    .caja-boton:hover { background: var(--bordo-o); }
+    .caja-acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+    .caja-acciones button { border: 1px solid var(--borde); background: #fff; border-radius: 10px; padding: 10px 12px; font: 600 14px Inter, sans-serif; cursor: pointer; color: var(--tinta); }
+    .caja-acciones .venta { background: #15803d; color: #fff; border-color: #15803d; }
+    .caja-movs { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 6px; }
+    .caja-movs li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 11px; border: 1px solid var(--borde); border-radius: 9px; font-size: 14px; background: #fff; }
+    .caja-movs .mas { color: #15803d; font-weight: 700; } .caja-movs .menos { color: var(--bordo); font-weight: 700; }
+    .caja-movs .mot { color: var(--apagado); font-size: 12px; }
+    .caja-cerrar { border: 1px solid var(--borde); border-radius: 14px; padding: 16px; background: var(--crema); }
+    .caja-cerrar h4 { margin: 0 0 4px; font-size: 16px; } .caja-cerrar p { margin: 0 0 12px; font-size: 13px; color: var(--apagado); }
+    .caja-cerrar input { width: 100%; font: 800 26px Inter, sans-serif; text-align: center; border: 2px solid var(--borde); border-radius: 12px; padding: 10px; color: var(--tinta); }
+    .caja-res { text-align: center; padding: 14px 10px; }
+    .caja-res .grande { font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+    .caja-res .justa { color: #15803d; } .caja-res .falta { color: var(--bordo); } .caja-res .sobra { color: #B45309; }
+    .caja-res .detalle { margin-top: 12px; font-size: 14px; color: var(--apagado); text-align: left; max-width: 340px; margin-inline: auto; }
+    .caja-res .detalle div { display: flex; justify-content: space-between; padding: 3px 0; }
+    .caja-chip { margin-left: auto; border-radius: 999px; padding: 5px 12px; font: 700 13px Inter, sans-serif; background: rgba(255,255,255,.15); color: #fff; }
 </style>
 </head>
 <body>
@@ -229,6 +253,55 @@
   <h4 id="demo-modal-tit">¿Cuánto sale?</h4>
   <input id="demo-modal-input" type="text" inputmode="decimal" placeholder="0" aria-label="Importe">
   <div class="fila"><button id="demo-modal-cancel">Cancelar</button><button class="ok" id="demo-modal-ok">Agregar</button></div>
+</div></div>
+
+<section class="ancho demo-seccion aparece" id="probar-caja">
+  <h2 class="titulo-seccion">🔓 Probá la Caja (cierre ciego)</h2>
+  <p class="sub">Así se maneja la plata del turno: abrís con un fondo, entran ventas, hacés retiros, ingresos de cambio y gastos, y al cerrar <b>contás sin ver cuánto tendría que haber</b>. Pick te dice si falta o sobra. Todo inventado, no guarda nada.</p>
+  <div class="demo" id="cajademo">
+    <div class="demo-top">
+      <span class="pts"><i></i><i></i><i></i></span>
+      <b style="color:#fff">🔓 Caja · Sucursal Centro</b>
+      <span class="caja-chip" id="caja-estado">Cerrada</span>
+    </div>
+    <div class="caja-cuerpo">
+      <div id="caja-abrir">
+        <div class="caja-fondo">
+          <label>Fondo de cambio <input id="caja-fondo" inputmode="decimal" value="20.000" autocomplete="off"></label>
+          <button class="caja-boton" id="caja-abrir-btn">Abrir caja 🎉</button>
+        </div>
+      </div>
+
+      <div id="caja-abierta" hidden>
+        <div class="caja-grid">
+          <div>
+            <div class="caja-acciones">
+              <button class="venta" id="caja-venta">🛒 Entró una venta (efectivo)</button>
+              <button data-mov="retiro">➖ Retiro</button>
+              <button data-mov="ingreso">➕ Ingreso de cambio</button>
+              <button data-mov="gasto">💸 Gasto</button>
+            </div>
+            <ul class="caja-movs" id="caja-movs"></ul>
+          </div>
+          <div class="caja-cerrar">
+            <h4>Cerrar la caja (arqueo ciego)</h4>
+            <p>Contá la plata de la caja y escribí cuánto hay. No ves lo que tendría que haber.</p>
+            <input id="caja-contado" inputmode="decimal" placeholder="¿Cuánto contaste?" autocomplete="off">
+            <button class="caja-boton" id="caja-cerrar-btn" style="width:100%;margin-top:10px;background:#15803d">Cerrar caja</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="caja-resultado" hidden class="caja-res"></div>
+    </div>
+  </div>
+</section>
+
+<div class="demo-modal" id="caja-modal"><div class="caja">
+  <h4 id="caja-modal-tit">Retiro</h4>
+  <input id="caja-modal-monto" inputmode="decimal" placeholder="Monto" autocomplete="off">
+  <input id="caja-modal-motivo" placeholder="¿Por qué? (opcional)" autocomplete="off" style="font:600 16px Inter,sans-serif;margin-top:10px">
+  <div class="fila"><button id="caja-modal-cancel">Cancelar</button><button class="ok" id="caja-modal-ok">Agregar</button></div>
 </div></div>
 
 <main class="ancho">
@@ -713,6 +786,98 @@
       v.addEventListener("click", verGrande);
       caja.appendChild(b);
     });
+  })();
+</script>
+
+<script>
+  /* Demo del apartado Caja: abrir con fondo, mover plata y cierre ciego. Todo inventado. */
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    if (!$("cajademo")) return;
+    const pesos = (n) => "$ " + Math.round(n).toLocaleString("es-AR");
+    const parse = (s) => Number((s || "").replace(/\./g, "").replace(",", ".")) || 0;
+    let ac;
+    function beep(f) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; o.connect(g); g.connect(ac.destination); g.gain.value = 0.06; o.start(); g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.12); o.stop(ac.currentTime + 0.13); } catch (e) {} }
+
+    let fondo = 0, ventasN = 0, ventasSuma = 0, movs = [];
+    function esperado() { return fondo + ventasSuma + movs.reduce((a, m) => a + m.signo * m.monto, 0); }
+
+    function abrir() {
+      fondo = parse($("caja-fondo").value);
+      if (fondo <= 0) { $("caja-fondo").focus(); beep(200); return; }
+      ventasN = 0; ventasSuma = 0; movs = [];
+      $("caja-abrir").hidden = true; $("caja-abierta").hidden = false; $("caja-resultado").hidden = true;
+      $("caja-estado").textContent = "Abierta"; $("caja-estado").style.background = "rgba(34,197,94,.3)";
+      $("caja-contado").value = "";
+      beep(660); setTimeout(() => beep(990), 120);
+      render();
+    }
+    $("caja-abrir-btn").onclick = abrir;
+
+    function venta() {
+      const monto = Math.round((2000 + Math.random() * 6000) / 100) * 100;
+      ventasN++; ventasSuma += monto; beep(880); render();
+    }
+    $("caja-venta").onclick = venta;
+
+    // Movimientos manuales con una ventanita (monto + motivo)
+    const modal = $("caja-modal");
+    let pend = null;
+    const nombres = { retiro: "Retiro", ingreso: "Ingreso de cambio", gasto: "Gasto" };
+    const signos = { retiro: -1, ingreso: +1, gasto: -1 };
+    function pedir(tipo) {
+      pend = tipo;
+      $("caja-modal-tit").textContent = nombres[tipo];
+      $("caja-modal-monto").value = ""; $("caja-modal-motivo").value = "";
+      modal.classList.add("on"); setTimeout(() => $("caja-modal-monto").focus(), 30);
+    }
+    function cerrarModal() { modal.classList.remove("on"); }
+    function confirmarMov() {
+      const monto = parse($("caja-modal-monto").value);
+      if (monto > 0 && pend) { movs.push({ tipo: nombres[pend], signo: signos[pend], monto: monto, motivo: $("caja-modal-motivo").value.trim() }); beep(880); render(); }
+      cerrarModal();
+    }
+    document.querySelectorAll("[data-mov]").forEach((b) => b.onclick = () => pedir(b.dataset.mov));
+    $("caja-modal-cancel").onclick = cerrarModal;
+    $("caja-modal-ok").onclick = confirmarMov;
+    $("caja-modal-monto").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("caja-modal-motivo").focus(); } if (e.key === "Escape") cerrarModal(); });
+    $("caja-modal-motivo").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); confirmarMov(); } if (e.key === "Escape") cerrarModal(); });
+    modal.addEventListener("click", (e) => { if (e.target === modal) cerrarModal(); });
+
+    function render() {
+      const ul = $("caja-movs");
+      ul.innerHTML = '<li><span>💰 Fondo inicial</span><span class="mas">' + pesos(fondo) + "</span></li>" +
+        '<li><span>🛒 Ventas en efectivo · ' + ventasN + ' venta' + (ventasN === 1 ? "" : "s") + '</span><span class="mas">' + (ventasN ? "contadas al cerrar" : "—") + "</span></li>";
+      movs.forEach((m) => {
+        const cl = m.signo > 0 ? "mas" : "menos";
+        ul.insertAdjacentHTML("beforeend", '<li><span>' + m.tipo + (m.motivo ? ' <span class="mot">· ' + m.motivo + "</span>" : "") + '</span><span class="' + cl + '">' + (m.signo > 0 ? "+" : "−") + pesos(m.monto) + "</span></li>");
+      });
+    }
+
+    function cerrar() {
+      const contado = parse($("caja-contado").value);
+      const esp = esperado(), dif = contado - esp;
+      let clase = "justa", titulo = "Caja justa ✓", extra = "";
+      if (dif < 0) { clase = "falta"; titulo = "Falta " + pesos(-dif); }
+      else if (dif > 0) { clase = "sobra"; titulo = "Sobra " + pesos(dif); }
+      $("caja-estado").textContent = "Cerrada"; $("caja-estado").style.background = "rgba(255,255,255,.15)";
+      $("caja-abierta").hidden = true;
+      const r = $("caja-resultado"); r.hidden = false;
+      r.innerHTML =
+        '<div class="grande ' + clase + '">' + titulo + "</div>" +
+        '<p style="color:var(--apagado);margin:6px 0 0">Esto lo ven la dueña y la encargada, no la cajera.</p>' +
+        '<div class="detalle">' +
+          '<div><span>Fondo</span><b>' + pesos(fondo) + "</b></div>" +
+          '<div><span>Ventas en efectivo (' + ventasN + ")</span><b>" + pesos(ventasSuma) + "</b></div>" +
+          movs.map((m) => '<div><span>' + m.tipo + "</span><b>" + (m.signo > 0 ? "+" : "−") + pesos(m.monto) + "</b></div>").join("") +
+          '<div style="border-top:1px solid var(--borde);margin-top:6px;padding-top:6px"><span>Tendría que haber</span><b>' + pesos(esp) + "</b></div>" +
+          '<div><span>Contaste</span><b>' + pesos(contado) + "</b></div>" +
+        "</div>" +
+        '<button class="caja-boton" id="caja-reiniciar" style="margin-top:16px">↻ Probar de nuevo</button>';
+      beep(dif === 0 ? 880 : 440);
+      $("caja-reiniciar").onclick = () => { $("caja-resultado").hidden = true; $("caja-abrir").hidden = false; $("caja-estado").textContent = "Cerrada"; };
+    }
+    $("caja-cerrar-btn").onclick = cerrar;
   })();
 </script>
 </body>
